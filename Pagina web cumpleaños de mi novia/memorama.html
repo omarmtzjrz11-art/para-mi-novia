@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Memorama💖</title>
+  <link rel="stylesheet" href="styles-memorama.css">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Quicksand&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+  <!-- Barra de navegación -->
+  <header>
+    <nav class="navbar">
+      <!-- Logo con efecto romántico -->
+      <div class="logo">
+        <img src="logo.png" alt="Logo" />
+      </div>
+
+      <!-- Menú -->
+      <ul class="nav-links">
+        <li><a href="inicio.html#inicio">Inicio</a></li>
+        <li><a href="quien-eres.html#quien-eres">Quién eres</a></li>
+        <li><a href="galeria.html#galeria">Galeria</a></li>
+        <li><a href="carta.html#carta">Carta</a></li>
+        <li><a href="sorpresa.html#sorpresa">Sorpresa</a></li>
+        <li><a href="video.html#video">Video</a></li>
+        <li><a href="memorama.html#memorama">Memorama</a></li>
+      </ul>
+
+      <!-- Botón menú hamburguesa -->
+      <div class="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Memorama-->
+  <section id="memorama" class="memorama-section">
+    <h2>Memorama Romántico 💌</h2>
+    <h3>Para que te diviertas un poco mi amor ❤️</h3>
+
+    <div class="memorama-container">
+      <!-- Pareja 1 -->
+      <div class="card" data-pair="1">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem1.jpg" alt="Recuerdo 1"></div>
+      </div>
+      <div class="card" data-pair="1">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem1.jpg" alt="Recuerdo 1"></div>
+      </div>
+
+      <!-- Pareja 2 -->
+      <div class="card" data-pair="2">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem2.jpeg" alt="Recuerdo 2"></div>
+      </div>
+      <div class="card" data-pair="2">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem2.jpeg" alt="Recuerdo 2"></div>
+      </div>
+
+      <!-- Pareja 3 -->
+      <div class="card" data-pair="3">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem3.jpeg" alt="Recuerdo 3"></div>
+      </div>
+      <div class="card" data-pair="3">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem3.jpeg" alt="Recuerdo 3"></div>
+      </div>
+
+      <!-- Pareja 4 -->
+      <div class="card" data-pair="4">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem4.jpeg" alt="Recuerdo 4"></div>
+      </div>
+      <div class="card" data-pair="4">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem4.jpeg" alt="Recuerdo 4"></div>
+      </div>
+
+      <!-- Pareja 5 -->
+      <div class="card" data-pair="5">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem5.jpeg" alt="Recuerdo 5"></div>
+      </div>
+      <div class="card" data-pair="5">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem5.jpeg" alt="Recuerdo 5"></div>
+      </div>
+
+      <!-- Pareja 6 -->
+      <div class="card" data-pair="6">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem6.jpeg" alt="Recuerdo 6"></div>
+      </div>
+      <div class="card" data-pair="6">
+        <div class="front"></div>
+        <div class="back"><img src="img/mem6.jpeg" alt="Recuerdo 6"></div>
+      </div>
+    </div>
+
+    <div id="mensaje-final"
+      style="display:none; text-align:center; margin:0px; font-size:1.5rem; color:#ff4d6d; font-weight:bold;">
+      ¡Felicidades, mi amor! 🎉 Has completado el memorama 💖
+    </div>
+
+    <div id="confeti-container"
+      style="position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; overflow: hidden;">
+    </div>
+  </section>
+
+  <!-- Archivo JS -->
+  <script src="script-memorama.js"></script>
+
+</body>
+</html>

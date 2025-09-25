@@ -1,0 +1,405 @@
+/* =========================
+   Navbar
+========================= */
+header {
+  width: 100%;
+  background: linear-gradient(to right, #ff7eb9, #ff758c);
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+}
+
+.navbar {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+}
+
+/* =========================
+   Logo con resplandor y corazón animado
+========================= */
+.logo {
+  position: relative;
+  width: 70px;
+  height: 70px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Logo */
+.logo img {
+  width: 185px;
+  height: auto;
+  border-radius: 0%;
+  animation: glowPulse 3s ease-in-out infinite;
+  box-shadow: 0 0 10px rgba(255, 118, 136, 0.5);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  position: relative;
+  z-index: 2;
+}
+
+.logo img:hover {
+  transform: scale(1.1);
+  box-shadow: 0 0 25px rgba(255, 100, 130, 0.8);
+}
+
+/* =========================
+   Corazón detrás del logo
+========================= */
+.logo::before,
+.logo::after {
+  content: '';
+  position: absolute;
+  background: rgba(255, 100, 130, 0.4);
+  z-index: 1;
+  transition: all 0.3s ease-in-out;
+}
+
+/* Parte principal del corazón */
+.logo::before {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(255, 118, 136, 0.6) 40%, transparent 80%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-45deg) scale(1);
+  border-radius: 50% 50% 0 0;
+  animation: heartbeat 4s infinite ease-in-out;
+  box-shadow: 0 0 20px rgba(255, 100, 130, 0.5);
+}
+
+/* Parte inferior derecha para formar el corazón */
+.logo::after {
+  width: 40px;
+  height: 40px;
+  background: radial-gradient(circle, rgba(255, 118, 136, 0.6) 40%, transparent 80%);
+  top: 50%;
+  left: 50%;
+  transform: translate(-30%, -50%) rotate(45deg) scale(1);
+  border-radius: 50% 50% 0 0;
+  animation: heartbeat 4s infinite ease-in-out;
+  box-shadow: 0 0 20px rgba(255, 100, 130, 0.5);
+}
+
+/* =========================
+   Animaciones
+========================= */
+
+/* Brillo pulsante del logo */
+@keyframes glowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(255, 118, 136, 0.5),
+                0 0 20px rgba(255, 118, 136, 0.3);
+    opacity: 0.9;
+  }
+  50% {
+    box-shadow: 0 0 20px rgba(255, 118, 136, 0.8),
+                0 0 40px rgba(255, 118, 136, 0.5);
+    opacity: 1;
+  }
+  100% {
+    box-shadow: 0 0 10px rgba(255, 118, 136, 0.5),
+                0 0 20px rgba(255, 118, 136, 0.3);
+    opacity: 0.9;
+  }
+}
+
+/* =========================
+   Latido suave con cambio de color
+========================= */
+@keyframes heartbeat {
+  0% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.7;
+    background: radial-gradient(circle, rgba(255, 118, 136, 0.7) 40%, transparent 80%);
+    box-shadow: 0 0 15px rgba(255, 118, 136, 0.6);
+  }
+  25% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.9;
+    background: radial-gradient(circle, rgba(255, 140, 180, 0.8) 40%, transparent 80%);
+    box-shadow: 0 0 25px rgba(255, 140, 180, 0.7);
+  }
+  50% {
+    transform: translate(-50%, -50%) scale(1.1);
+    opacity: 0.85;
+    background: radial-gradient(circle, rgba(255, 105, 150, 0.8) 40%, transparent 80%);
+    box-shadow: 0 0 20px rgba(255, 105, 150, 0.6);
+  }
+  75% {
+    transform: translate(-50%, -50%) scale(1.2);
+    opacity: 0.9;
+    background: radial-gradient(circle, rgba(255, 80, 140, 0.8) 40%, transparent 80%);
+    box-shadow: 0 0 25px rgba(255, 80, 140, 0.7);
+  }
+  100% {
+    transform: translate(-50%, -50%) scale(1);
+    opacity: 0.7;
+    background: radial-gradient(circle, rgba(255, 118, 136, 0.7) 40%, transparent 80%);
+    box-shadow: 0 0 15px rgba(255, 118, 136, 0.6);
+  }
+}
+
+
+/* =========================
+   Links centrados
+========================= */
+.nav-links {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  transition: all 0.3s ease-in-out;
+}
+
+.nav-links li a {
+  text-decoration: none;
+  color: white;
+  font-weight: 500;
+  font-size: 1rem;
+  position: relative;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a::after {
+  content: "";
+  position: absolute;
+  width: 0;
+  height: 2px;
+  background: white;
+  left: 0;
+  bottom: -5px;
+  transition: width 0.3s ease-in-out;
+}
+
+.nav-links li a:hover::after {
+  width: 100%;
+}
+
+.nav-links li a:hover {
+  color: #ffe4ec;
+}
+
+/* =========================
+   Menú hamburguesa
+========================= */
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 6px;
+  transition: transform 0.3s ease;
+}
+
+.hamburger span {
+  width: 25px;
+  height: 3px;
+  background: white;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* Animación del toggle */
+.hamburger.toggle span:nth-child(1) {
+  transform: rotate(45deg) translate(5px, 5px);
+}
+
+.hamburger.toggle span:nth-child(2) {
+  opacity: 0;
+}
+
+.hamburger.toggle span:nth-child(3) {
+  transform: rotate(-45deg) translate(5px, -5px);
+}
+
+/* =========================
+   Menú móvil y animaciones
+========================= */
+
+/* Menú cuando aparece */
+@keyframes slideDownFade {
+  0% {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Aparición progresiva de los enlaces */
+@keyframes fadeInLinks {
+  0% {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    left: -100%;
+    width: 100%;
+    height: 100vh;
+    background: linear-gradient(to bottom, #ff7eb9, #ff758c);
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+    transition: all 0.4s ease-in-out;
+  }
+
+  /* Menú activo con animación */
+  .nav-links.active {
+    left: 0;
+    animation: slideDownFade 0.5s ease forwards;
+  }
+
+  /* Aparición individual de enlaces */
+  .nav-links.active li {
+    opacity: 0;
+    animation: fadeInLinks 0.5s ease forwards;
+  }
+
+  .nav-links.active li:nth-child(1) { animation-delay: 0.2s; }
+  .nav-links.active li:nth-child(2) { animation-delay: 0.4s; }
+  .nav-links.active li:nth-child(3) { animation-delay: 0.6s; }
+  .nav-links.active li:nth-child(4) { animation-delay: 0.8s; }
+  .nav-links.active li:nth-child(5) { animation-delay: 1s; }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+/* ============================
+   SECCIÓN VIDEO
+============================ */
+.video-section {
+  padding: 130px 10px;
+  background: linear-gradient(to bottom right, #ffe4ec, #fff0f5);
+  text-align: center;
+  position: relative;
+}
+
+.video-section h2 {
+  font-size: 1.5rem;
+  color: #ff4d6d;
+  margin-bottom: 15px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.video-section p {
+  max-width: 700px;
+  margin: 0 auto 40px;
+  font-size: 1.1rem;
+  color: #444;
+  line-height: 1.7;
+}
+
+.video-wrapper {
+  max-width: 1000px;       /* más ancho máximo */
+  width: 90%;              /* ocupa gran parte de la pantalla */
+  margin: 0 auto;          /* centrado horizontal */
+  border-radius: 20px;     /* bordes más redondeados */
+  overflow: hidden;
+  box-shadow: 0 15px 40px rgba(255, 77, 109, 0.4); /* sombra rosa romántica */
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.video-wrapper:hover {
+  transform: scale(1.03);
+  box-shadow: 0 20px 50px rgba(255, 77, 109, 0.6);
+}
+
+.video-wrapper video {
+  width: 100%;
+  height: auto;            /* mantiene proporción */
+  display: block;
+  border: none;
+  outline: none;
+  background: #000;
+  transition: 0.3s;
+}
+
+/* Animación suave */
+@keyframes fadeInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.video-container {
+  animation: fadeInUp 1.2s ease;
+}
+
+/* Responsive */
+@media (max-width: 1200px) {
+  .video-wrapper {
+    max-width: 90%;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-section h2 {
+    font-size: 2rem;
+  }
+
+  .video-wrapper {
+    max-width: 100%;
+  }
+}
+
+.video-wrapper {
+  position: relative;
+  max-width: 800px;
+  margin: 20px auto;
+  text-align: center;
+}
+
+.video-cover {
+  width: 100%;
+  border-radius: 12px;
+  display: block;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+
+.play-button {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(255, 77, 109, 0.9);
+  color: white;
+  border: none;
+  padding: 15px 30px;
+  font-size: 1.2rem;
+  cursor: pointer;
+  border-radius: 10px;
+  font-weight: bold;
+  transition: background 0.3s ease;
+}
+
+.play-button:hover {
+  background: rgba(255, 40, 70, 1);
+}
